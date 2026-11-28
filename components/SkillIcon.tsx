@@ -99,6 +99,28 @@ export function SkillIcon({ name }: SkillIconProps) {
           <circle cx="9" cy="13.5" r="2.2" fill="#FBBC05" />
         </svg>
       );
+    case "python":
+      return (
+        <svg viewBox="0 0 24 24" className={baseClass} aria-hidden="true">
+          <path d="M11.9 3C8.5 3 8.8 4.5 8.8 4.5v1.6h3.2v.5H7.5S5 6.3 5 9.8c0 3.5 2.2 3.4 2.2 3.4h1.3v-1.6s-.1-2.2 2.1-2.2h3.6s2 0 2-1.9V4.9S16.5 3 11.9 3zm-1.6 1.2a.65.65 0 1 1 0 1.3.65.65 0 0 1 0-1.3z" fill="#3776AB" />
+          <path d="M12.1 21c3.4 0 3.1-1.5 3.1-1.5v-1.6H12v-.5h4.5s2.5.3 2.5-3.2c0-3.5-2.2-3.4-2.2-3.4h-1.3v1.6s.1 2.2-2.1 2.2H9.8s-2 0-2 1.9v2.6S7.5 21 12.1 21zm1.6-1.2a.65.65 0 1 1 0-1.3.65.65 0 0 1 0 1.3z" fill="#FFD43B" />
+        </svg>
+      );
+    case "php":
+      return (
+        <svg viewBox="0 0 24 24" className={baseClass} aria-hidden="true">
+          <ellipse cx="12" cy="12" rx="10" ry="5.8" fill="#777BB4" />
+          <path d="M6.4 14.3l.9-4.6h2c1.1 0 1.7.5 1.5 1.5-.2 1.1-1 1.7-2.1 1.7h-.9l-.3 1.4H6.4zm1.5-2.3h.7c.5 0 .9-.2 1-.8.1-.5-.2-.7-.7-.7h-.7l-.3 1.5zm3.3 2.3l.9-4.6h1.1l-.3 1.3h1c1 0 1.4.5 1.2 1.4l-.4 1.9h-1.1l.4-1.7c.1-.4 0-.6-.5-.6h-.8l-.4 2.3h-1.1zm4.4 0l.9-4.6h2c1.1 0 1.7.5 1.5 1.5-.2 1.1-1 1.7-2.1 1.7h-.9l-.3 1.4h-1.1zm1.5-2.3h.7c.5 0 .9-.2 1-.8.1-.5-.2-.7-.7-.7h-.7l-.3 1.5z" fill="#FFF" />
+        </svg>
+      );
+    case "postman":
+      return (
+        <svg viewBox="0 0 24 24" className={baseClass} aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" fill="#FF6C37" />
+          <path d="M13.5 8.5l2.8 2.8-5.1 5.1-2.8-2.8 5.1-5.1z" fill="#FFF" />
+          <path d="M14.8 7.2l2 2-1.1 1.1-2-2 1.1-1.1zM7.6 14.4l2 2-1.8.8.8-1.8z" fill="#FFF" opacity="0.9" />
+        </svg>
+      );
     default:
       return null;
   }

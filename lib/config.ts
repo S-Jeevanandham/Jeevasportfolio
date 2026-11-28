@@ -50,7 +50,7 @@ export interface ProjectItem {
   githubUrl?: string;
 }
 
-export interface ExperienceItem {
+export interface EducationItem {
   id: string;
   role: string;
   organization: string;
@@ -108,9 +108,10 @@ export const SITE_CONFIG = {
 export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
   { label: "Work", href: "#work" },
   { label: "Certificates", href: "#certificates" },
-  { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -153,16 +154,19 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       { name: "Java", level: "Intermediate", icon: "java" },
       { name: "Spring Boot", level: "Advanced", icon: "springboot" },
+      { name: "Python", level: "Intermediate", icon: "python" },
+      { name: "PHP", level: "Intermediate", icon: "php" },
       { name: "MySQL", level: "Advanced", icon: "mysql" },
       { name: "MongoDB", level: "Advanced", icon: "mongodb" },
     ],
   },
   {
     category: "Tools",
-    description: "Version control, cloud labs, and collaborative shipping workflows.",
+    description: "Version control, API testing, cloud labs, and collaborative workflows.",
     items: [
       { name: "Git", level: "Advanced", icon: "git" },
       { name: "GitHub", level: "Advanced", icon: "github" },
+      { name: "Postman", level: "Advanced", icon: "postman" },
       { name: "Google Cloud", level: "Certified Labs", icon: "gcloud" },
     ],
   },
@@ -226,12 +230,12 @@ export const PROJECTS: ProjectItem[] = [
 
 ];
 
-export const EXPERIENCE: ExperienceItem[] = [
+export const EDUCATION: EducationItem[] = [
   {
     id: "msc-cs",
     role: "M.Sc. Computer Science",
     organization: "Bharathidasan University, Tiruchirappalli",
-    period: "2025 – Present",
+    period: "2025 – 2027",
     location: "Tiruchirappalli, India",
     metric: "Postgraduate Focus: Distributed Systems & Full Stack Architecture",
     summary:

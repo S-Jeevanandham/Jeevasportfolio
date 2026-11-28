@@ -74,7 +74,7 @@ export function useTheme() {
                 ],
               },
               {
-                duration: 500,
+                duration: 620,
                 easing: "cubic-bezier(0.22, 1, 0.36, 1)",
                 pseudoElement: "::view-transition-new(root)",
               }
@@ -86,13 +86,13 @@ export function useTheme() {
         return;
       }
 
-      // Smooth 300ms color transition fallback
+      // Smooth 450ms color transition fallback
       if (!prefersReducedMotion) {
         document.documentElement.classList.add("theme-transitioning");
         applyTheme(next);
         window.setTimeout(() => {
           document.documentElement.classList.remove("theme-transitioning");
-        }, 320);
+        }, 460);
       } else {
         applyTheme(next);
       }

@@ -2,14 +2,14 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
-import { EXPERIENCE } from "@/lib/config";
+import { EDUCATION } from "@/lib/config";
 import { SectionWrapper } from "./SectionWrapper";
 
 /**
- * Vertical Experience & Education timeline with an animated progress line
+ * Vertical Education & Training timeline with an animated progress line
  * that draws down as the user scrolls through the section.
  */
-export function Experience() {
+export function Education() {
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -25,13 +25,13 @@ export function Experience() {
   });
 
   return (
-    <SectionWrapper id="experience" ariaLabelledBy="experience-heading">
+    <SectionWrapper id="education" ariaLabelledBy="education-heading">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-          Journey
+          Academic Background
         </p>
         <h2
-          id="experience-heading"
+          id="education-heading"
           className="font-display heading-section mt-3 font-bold text-[var(--text)]"
         >
           Education &amp; technical training.
@@ -57,7 +57,7 @@ export function Experience() {
         />
 
         <ol className="space-y-8">
-          {EXPERIENCE.map((item, idx) => (
+          {EDUCATION.map((item, idx) => (
             <motion.li
               key={item.id}
               initial={shouldReduceMotion ? undefined : { opacity: 0, x: -12 }}
