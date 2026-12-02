@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "@/styles/globals.css";
-import { SITE_CONFIG, withBasePath } from "@/lib/config";
+import { FAQ_ITEMS, SITE_CONFIG, withBasePath } from "@/lib/config";
 import { ClientProviders } from "@/components/ClientProviders";
 
 const inter = Inter({
@@ -76,6 +76,69 @@ const themeInitScript = `
 })();
 `;
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_CONFIG.siteUrl}/#person`,
+      name: SITE_CONFIG.fullName,
+      url: SITE_CONFIG.siteUrl,
+      image: `${SITE_CONFIG.siteUrl}${SITE_CONFIG.profileImage}`,
+      jobTitle: `Freelance ${SITE_CONFIG.role}`,
+      email: SITE_CONFIG.email,
+      telephone: SITE_CONFIG.phone,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kumbakonam",
+        addressRegion: "Tamil Nadu",
+        addressCountry: "IN",
+      },
+      knowsAbout: [
+        "Java",
+        "Spring Boot",
+        "React.js",
+        "Next.js",
+        "Python",
+        "PHP",
+        "MySQL",
+        "MongoDB",
+        "REST APIs",
+        "Full Stack Web Development",
+      ],
+      sameAs: [
+        SITE_CONFIG.socials.github,
+        SITE_CONFIG.socials.linkedin,
+        SITE_CONFIG.socials.googleCloud,
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_CONFIG.siteUrl}/#service`,
+      name: `${SITE_CONFIG.fullName} — Freelance Web Development`,
+      url: SITE_CONFIG.siteUrl,
+      provider: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
+      areaServed: ["Tamil Nadu", "India", "Remote"],
+      serviceType: [
+        "Full Stack Web Application Development",
+        "Java Spring Boot API Development",
+        "React & Next.js Frontend Development",
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -89,6 +152,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body className="relative min-h-screen antialiased">
         <a href="#main-content" className="skip-link">

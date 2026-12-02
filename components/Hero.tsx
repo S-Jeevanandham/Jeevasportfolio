@@ -101,7 +101,7 @@ export function Hero() {
                   href="#contact"
                   className="card-surface inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-2.5 text-sm font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:px-6 sm:py-3"
                 >
-                  Contact
+                  Hire Me
                 </a>
               </MagneticButton>
 

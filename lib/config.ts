@@ -68,6 +68,18 @@ export interface CertificateItem {
   link: string;
 }
 
+export interface FreelanceServiceItem {
+  id: string;
+  title: string;
+  delivery: string;
+  description: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export const SITE_CONFIG = {
   name: "Jeevanandham",
   fullName: "Jeevanandham Sivasankaran",
@@ -76,8 +88,9 @@ export const SITE_CONFIG = {
   // Replace public/images/profile.png with your own transparent or portrait PNG photo
   profileImage: "/images/picture.png",
   role: "Full Stack Java Developer",
-  tagline: "Building fast, scalable web applications with Java, Spring Boot & React.",
-  availability: "Open to Full Stack & Linux Administrator",
+  tagline:
+    "Freelance Full Stack Java & React Developer helping startups and businesses ship fast, scalable web applications.",
+  availability: "Available for Freelance & Full-Stack Roles",
   email: "jeevanandhamsivasankar99@gmail.com",
   phone: "+91 7868097478",
   whatsappUrl:
@@ -86,14 +99,16 @@ export const SITE_CONFIG = {
   resumeUrl: "/resume.pdf",
   siteUrl: "https://s-jeevanandham.github.io/portfolio",
   description:
-    "Portfolio of Jeevanandham Sivasankaran — Full Stack Java Developer specializing in Spring Boot, React, Next.js, MySQL, and MongoDB.",
+    "Portfolio of Jeevanandham Sivasankaran — Freelance Full Stack Java Developer in Tamil Nadu, India specializing in Spring Boot, React, Next.js, Python, PHP, MySQL, and MongoDB.",
   keywords: [
     "Jeevanandham",
     "Jeevanandham Sivasankaran",
+    "Freelance Full Stack Developer",
+    "Freelance Java Developer India",
+    "Freelance Web Developer Tamil Nadu",
     "Full Stack Java Developer",
     "Spring Boot Developer",
-    "React Developer",
-    "Next.js Portfolio",
+    "React and Next.js Freelancer",
   ],
   socials: {
     github: "https://github.com/S-Jeevanandham",
@@ -284,5 +299,52 @@ export const CERTIFICATES: CertificateItem[] = [
     category: "Backend",
     image: "/images/certificates/certificate4.jpg",
     link: "https://s-jeevanandham.github.io/Jeevacertifications/",
+  },
+];
+
+export const FREELANCE_SERVICES: FreelanceServiceItem[] = [
+  {
+    id: "fullstack-apps",
+    title: "Custom Full-Stack Web Apps",
+    delivery: "2–4 weeks typical",
+    description:
+      "End-to-end web applications with React or Next.js frontends, Spring Boot, Python, or PHP backends, and MySQL/MongoDB databases.",
+  },
+  {
+    id: "api-backend",
+    title: "REST APIs & Backend Systems",
+    delivery: "1–2 weeks typical",
+    description:
+      "Secure, well-documented RESTful APIs in Java & Spring Boot, authentication, database schema design, and Postman-verified endpoints.",
+  },
+  {
+    id: "business-sites",
+    title: "Business Websites & Dashboards",
+    delivery: "1–2 weeks typical",
+    description:
+      "Fast, SEO-ready responsive websites, admin portals, and HRMS/workflow dashboards tailored for startups and growing businesses.",
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "What freelance services does Jeevanandham Sivasankaran offer?",
+    answer:
+      "Jeevanandham builds custom full-stack web applications, Spring Boot REST APIs, responsive React and Next.js websites, and business admin dashboards. Every project includes clean architecture, mobile responsiveness, and API testing with Postman.",
+  },
+  {
+    question: "What technologies do you use for freelance web development?",
+    answer:
+      "Frontend projects use React, Next.js, TypeScript, and Tailwind CSS. Backend systems are built with Java, Spring Boot, Python, or PHP, backed by MySQL or MongoDB databases and version-controlled with Git and GitHub.",
+  },
+  {
+    question: "Do you work with remote or international freelance clients?",
+    answer:
+      "Yes. Based in Kumbakonam, Tamil Nadu, India, I collaborate with startups, agencies, and businesses across India and worldwide via email, WhatsApp, and video calls with regular milestone updates.",
+  },
+  {
+    question: "How can I hire Jeevanandham for a project or full-time role?",
+    answer:
+      "Use the Contact form below, message directly on WhatsApp at +91 7868097478, or email jeevanandhamsivasankar99@gmail.com with your project scope and timeline to get a quick response.",
   },
 ];
