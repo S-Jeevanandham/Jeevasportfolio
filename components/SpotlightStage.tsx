@@ -187,8 +187,9 @@ export function SpotlightStage() {
   // Position chips on mount (and keep static if reduced motion is enabled)
   useEffect(() => {
     const path = orbitPathRef.current;
-    if (!path) return;
+    if (!path || typeof path.getTotalLength !== "function") return;
     const totalLen = path.getTotalLength();
+    if (!totalLen) return;
     ORBIT_CHIPS.forEach((chip, i) => {
       const el = chipRefs.current[i];
       if (!el) return;
@@ -202,8 +203,9 @@ export function SpotlightStage() {
   useAnimationFrame((time) => {
     if (shouldReduceMotion) return;
     const path = orbitPathRef.current;
-    if (!path) return;
+    if (!path || typeof path.getTotalLength !== "function") return;
     const totalLen = path.getTotalLength();
+    if (!totalLen) return;
     const cycleMs = 18000;
 
     ORBIT_CHIPS.forEach((chip, i) => {

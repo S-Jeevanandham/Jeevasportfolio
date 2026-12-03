@@ -5,7 +5,6 @@ const basePath = isProd ? "/portfolio" : "";
 const nextConfig = {
   output: "export",
   basePath,
-  assetPrefix: isProd ? "/portfolio/" : "",
   trailingSlash: true,
   images: {
     unoptimized: true,
