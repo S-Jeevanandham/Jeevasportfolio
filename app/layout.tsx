@@ -30,7 +30,15 @@ export const metadata: Metadata = {
     apple: withBasePath("/logo.png"),
   },
   alternates: {
-    canonical: SITE_CONFIG.siteUrl,
+    canonical: `${SITE_CONFIG.siteUrl}/`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
   openGraph: {
     type: "website",
