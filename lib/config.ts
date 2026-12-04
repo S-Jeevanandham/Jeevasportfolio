@@ -97,7 +97,7 @@ export const SITE_CONFIG = {
     "https://api.whatsapp.com/send?phone=7868097478&text=Hello%2C%20I%20visited%20your%20portfolio!",
   location: "Kumbakonam,Tamil Nadu, India",
   resumeUrl: "/resume.pdf",
-  siteUrl: "https://s-jeevanandham.github.io/portfolio",
+  siteUrl: "https://jeevanandhamsivasankaran.vercel.app",
   description:
     "Portfolio of Jeevanandham Sivasankaran — Freelance Full Stack Java Developer in Tamil Nadu, India specializing in Spring Boot, React, Next.js, Python, PHP, MySQL, and MongoDB.",
   keywords: [
