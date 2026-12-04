@@ -1,7 +1,6 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import { FormEvent, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, Mail, MapPin, MessageSquare, Send } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
@@ -15,10 +14,9 @@ interface FormStatus {
 /**
  * Contact section with client-side validation, aria-live status announcements,
  * full-height message textarea, static Send button with paper-plane launch animation,
- * and EmailJS delivery (with mailto fallback).
+ * and Next.js Nodemailer API delivery.
  */
 export function Contact() {
-  const formRef = useRef<HTMLFormElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -55,26 +53,32 @@ export function Contact() {
       return;
     }
 
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-
     triggerLaunch();
     setStatus({ type: "loading", message: "Sending your message..." });
 
-    if (!serviceId || !templateId || !publicKey || !formRef.current) {
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
-      const body = encodeURIComponent(`${trimmedMessage}\n\nReply to: ${trimmedEmail}`);
-      window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
-      setStatus({
-        type: "success",
-        message: "Opening your email client to send the message.",
-      });
-      return;
-    }
-
     try {
-      await emailjs.sendForm(serviceId, templateId, formRef.current, { publicKey });
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as { error?: string };
+
+      if (!response.ok) {
+        setStatus({
+          type: "error",
+          message:
+            data.error ||
+            `Could not send right now. Please email ${SITE_CONFIG.email} directly.`,
+        });
+        return;
+      }
+
       setStatus({
         type: "success",
         message: "Message sent! Thanks for reaching out — I will reply soon.",
@@ -161,7 +165,6 @@ export function Contact() {
         {/* Right: Form (textarea extends down to right above the Send button) */}
         <div className="min-w-0 lg:col-span-7">
           <form
-            ref={formRef}
             onSubmit={handleSubmit}
             noValidate
             className="card-surface flex h-full flex-col rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 sm:p-8"
