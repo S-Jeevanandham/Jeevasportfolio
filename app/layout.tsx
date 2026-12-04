@@ -49,7 +49,9 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
     images: [`${SITE_CONFIG.siteUrl}${SITE_CONFIG.profileImage}?v=2`],
   },
-
+  verification: {
+    google: "5jQw3SrZ0o4pZS-HPSGH9yKSAAtDhcaPqcKWtveAznE"
+  },
 };
 
 /**
