@@ -6,6 +6,8 @@
    Theme Variables (WCAG AA+ contrast in both light and dark modes)
    ========================================================================== */
 :root {
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --bg: #fafafa;
   --bg-elevated: #ffffff;
   --text: #09090b;
