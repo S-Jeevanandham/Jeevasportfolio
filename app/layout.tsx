@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     images: [`${SITE_CONFIG.siteUrl}${SITE_CONFIG.profileImage}?v=2`],
   },
   verification: {
-    google: "5jQw3SrZ0o4pZS-HPSGH9yKSAAtDhcaPqcKWtveAznE"
+    google: "googlea273fcb98edafd0e.html",
   },
 };
 
