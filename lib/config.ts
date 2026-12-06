@@ -64,6 +64,9 @@ export interface CertificateItem {
   id: string;
   title: string;
   category: "Web Development" | "Backend";
+  issuer?: string;
+  issued?: string;
+  credentialId?: string;
   image: string;
   link: string;
 }
@@ -283,6 +286,7 @@ export const CERTIFICATES: CertificateItem[] = [
     id: "cert-become-web-dev",
     title: "Become a Web Developer",
     category: "Web Development",
+    issuer: "LinkedIn Learning",
     image: "/images/certificates/certificate1.jpg",
     link: "https://s-jeevanandham.github.io/Jeevacertifications/",
   },
@@ -290,6 +294,7 @@ export const CERTIFICATES: CertificateItem[] = [
     id: "cert-web-dev",
     title: "Web Developer",
     category: "Web Development",
+    issuer: "Verified Certification",
     image: "/images/certificates/certificate2.jpg",
     link: "https://s-jeevanandham.github.io/Jeevacertifications/",
   },
@@ -297,6 +302,7 @@ export const CERTIFICATES: CertificateItem[] = [
     id: "cert-java-foundations",
     title: "Java Foundations Professional",
     category: "Backend",
+    issuer: "JetBrains / LinkedIn Learning",
     image: "/images/certificates/certificate4.jpg",
     link: "https://s-jeevanandham.github.io/Jeevacertifications/",
   },
