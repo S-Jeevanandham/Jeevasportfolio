@@ -33,7 +33,7 @@ export function ScrollToTop() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-5 right-4 z-50 flex flex-col items-center gap-3 sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {visible && (
           <motion.button
@@ -44,7 +44,7 @@ export function ScrollToTop() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.9 }}
             transition={{ duration: 0.2 }}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[color-mix(in_srgb,var(--bg-elevated)_80%,transparent)] text-[var(--text)] shadow-sm backdrop-blur-md transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[color-mix(in_srgb,var(--bg-elevated)_45%,transparent)] text-[var(--text)] shadow-sm backdrop-blur-md transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
           </motion.button>
@@ -57,7 +57,7 @@ export function ScrollToTop() {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#25D366] text-white shadow-lg shadow-[#25D366]/25 transition-transform duration-200 hover:scale-105 active:scale-95"
+        className="inline-flex h-12 w-12 items-center justify-center rounded-full rounded-bl-[4px] border border-[var(--border)] bg-[color-mix(in_srgb,var(--bg-elevated)_45%,transparent)] text-[#25D366] shadow-sm backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-[#25D366] active:scale-95"
       >
         <svg
           viewBox="0 0 24 24"
