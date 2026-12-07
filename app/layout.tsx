@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "@/styles/globals.css";
 import { FAQ_ITEMS, SITE_CONFIG, withBasePath } from "@/lib/config";
 import { ClientProviders } from "@/components/ClientProviders";
-import { TowerLoader } from "@/components/TowerLoader";
+import { BoardingLoader } from "@/components/BoardingLoader";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     images: [`${SITE_CONFIG.siteUrl}${SITE_CONFIG.profileImage}?v=2`],
   },
   verification: {
-    google: "googlea273fcb98edafd0e",
+    google: "FuToIraj7XFFiXXdfwfKeDcMJjSQL07aYymHeSWC8mA",
   },
 };
 
@@ -156,7 +156,7 @@ export default function RootLayout({
         />
       </head>
       <body className="relative min-h-screen antialiased">
-        <TowerLoader name={SITE_CONFIG.name} role={SITE_CONFIG.role} />
+        <BoardingLoader name={SITE_CONFIG.name} role={SITE_CONFIG.role} />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>

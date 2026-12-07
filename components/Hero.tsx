@@ -19,7 +19,7 @@ export function Hero() {
     <section
       id="home"
       aria-label="Introduction"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pb-6 pt-20 sm:pb-8 sm:pt-24"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pb-20 pt-20 sm:pb-8 sm:pt-24"
     >
       {/* Subtle CSS-only animated gradient mesh */}
       <div
