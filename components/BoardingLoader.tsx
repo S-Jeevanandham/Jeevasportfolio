@@ -247,8 +247,8 @@ export function BoardingLoader({
               </div>
 
               <div className={`${styles.city} ${styles.right}`}>
-                <b>US</b>
-                <span>Working together</span>
+                <b>APP</b>
+                <span>Full Stack Environment</span>
               </div>
             </div>
 

@@ -115,7 +115,7 @@ export const SITE_CONFIG = {
   ],
   socials: {
     github: "https://github.com/S-Jeevanandham",
-    linkedin: "https://www.linkedin.com/in/jeevanandham-sivasankaran-2425042b4",
+    linkedin: "https://www.linkedin.com/in/jeevanandhamsivasankaran",
     googleCloud:
       "https://www.cloudskillsboost.google/public_profiles/69aaa892-2755-4059-8222-d489297fc030",
     instagram: "https://www.instagram.com/mr_s.jeeva_official",
