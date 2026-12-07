@@ -7,34 +7,17 @@ const Ico = ({ children }: { children: ReactNode }) => (
   <svg
     className={styles.ico}
     viewBox="-12 -12 24 24"
-    width="16"
-    height="16"
+    width="20"
+    height="20"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.8"
+    strokeWidth="1.7"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
   >
     {children}
   </svg>
-);
-
-const JavaIcon = (
-  <Ico>
-    <path pathLength={1} d="M-4-5C-5.5-6.5-2.5-7.5-4-10" />
-    <path pathLength={1} d="M0-5C-1.5-6.5 1.5-7.5 0-10" />
-    <path pathLength={1} d="M-7-2H5V4A5 5 0 0 1 0 9H-2A5 5 0 0 1-7 4Z" />
-    <path pathLength={1} d="M5 0H6.5A2.5 2.5 0 0 1 6.5 5H5" />
-    <path pathLength={1} d="M-9 11.5H8" />
-  </Ico>
-);
-
-const SpringIcon = (
-  <Ico>
-    <path pathLength={1} d="M-8 6C-8-6 2-10 9-9C9-2 6 8-8 6Z" />
-    <path pathLength={1} d="M-8 6L2-3" />
-  </Ico>
 );
 
 const ReactIcon = (
@@ -46,11 +29,33 @@ const ReactIcon = (
   </Ico>
 );
 
+const SpringIcon = (
+  <Ico>
+    <path pathLength={1} d="M-8 6C-8-6 2-10 9-9C9-2 6 8-8 6Z" />
+    <path pathLength={1} d="M-8 6L2-3" />
+  </Ico>
+);
+
+const MavenIcon = (
+  <Ico>
+    <rect pathLength={1} x="-9" y="-9" width="18" height="18" rx="4" />
+    <path pathLength={1} d="M-5 5V-5L0 1L5-5V5" />
+  </Ico>
+);
+
 const SqlIcon = (
   <Ico>
     <ellipse pathLength={1} cx="0" cy="-6" rx="8" ry="3" />
     <path pathLength={1} d="M-8-6V6C-8 9 8 9 8 6V-6" />
     <path pathLength={1} d="M-8 0C-8 3 8 3 8 0" />
+  </Ico>
+);
+
+const WebIcon = (
+  <Ico>
+    <circle pathLength={1} r="9" />
+    <ellipse pathLength={1} rx="4" ry="9" />
+    <path pathLength={1} d="M-9 0H9" />
   </Ico>
 );
 
@@ -60,33 +65,40 @@ const PlaneIcon = (
   </svg>
 );
 
+const STATIONS = [
+  { name: "React", color: "#61dafb", icon: ReactIcon },
+  { name: "Spring Boot", color: "#6db33f", icon: SpringIcon },
+  { name: "Maven", color: "#e0475b", icon: MavenIcon },
+  { name: "SQL", color: "#5b9bd5", icon: SqlIcon },
+  { name: "Website", color: "#3ddc97", icon: WebIcon },
+] as const;
+
+const N = STATIONS.length;
+const DONE = N;
+
+const STATUS = [
+  "Welcome, honored guest",
+  "Crafting your interface",
+  "Powering the logic",
+  "Building the project",
+  "Storing the data",
+  "Website live · Welcome aboard",
+] as const;
+
 const FIELDS = [
   { k: "Passenger", v: "Honored Guest" },
   { k: "Flight", v: "FS-2026" },
   { k: "Class", v: "Full Stack" },
 ] as const;
 
-const TOOLS = [
-  { name: "Java", icon: JavaIcon, color: "#f89820" },
-  { name: "Spring Boot", icon: SpringIcon, color: "#6db33f" },
-  { name: "React", icon: ReactIcon, color: "#61dafb" },
-  { name: "SQL", icon: SqlIcon, color: "#5b9bd5" },
-] as const;
+const SESSION_KEY = "jeeva-boarding-loader-v2-seen";
 
-const STATUS = [
-  "Welcome, honored guest",
-  "Checking you in",
-  "Packing the tech stack",
-  "Boarding in progress",
-  "Cleared · Welcome aboard",
-] as const;
-
-const SESSION_KEY = "jeeva-boarding-loader-seen";
+const threshold = (step: number) =>
+  step === 1 ? 0.02 : (step - 1) / (N - 1) - 0.02;
 
 /**
- * Boarding-pass intro loader.
- * Skips automatically for search bots (webdriver), reduced-motion users,
- * and repeat within-session visits so portfolio performance and SEO stay fast.
+ * Station-based Boarding Pass intro loader (React > Spring Boot > Maven > SQL > Website).
+ * Skips automatically for search bots, reduced-motion users, and repeat within-session visits.
  */
 export function BoardingLoader({
   name = "Jeevanandham",
@@ -139,30 +151,37 @@ export function BoardingLoader({
       }
     });
 
-    const flight = { start: null as number | null, p: 0, landing: false };
+    const flight = { start: null as number | null, p: 0, v: 0, landing: false };
     let raf = 0;
     let last = performance.now();
+    let T = 0;
+
+    const measure = () => {
+      if (trackRef.current) T = trackRef.current.offsetWidth;
+    };
+    measure();
+    window.addEventListener("resize", measure);
 
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
+      if (!T) measure();
 
-      let target = 0;
-      if (flight.start !== null) {
-        const t = (now - flight.start) / 1000;
-        target = flight.landing ? 1 : Math.min(0.88, (t / 1.0) * 0.88);
+      if (flight.start !== null && flight.p < 1) {
+        const want = flight.landing
+          ? Math.max(0.14, Math.min(0.9, (1 - flight.p) * 3.2))
+          : 0.42 * Math.max(0.12, Math.min(1, (0.95 - flight.p) / 0.15));
+        flight.v += (want - flight.v) * (1 - Math.exp(-dt * 6));
+        flight.p = Math.min(1, flight.p + flight.v * dt);
+        if (flight.p > 0.998) flight.p = 1;
       }
-      flight.p += (target - flight.p) * (1 - Math.exp(-dt * (flight.landing ? 7 : 5.5)));
-      if (flight.p > 0.997) flight.p = 1;
 
-      const track = trackRef.current;
       const plane = planeRef.current;
       const trail = trailRef.current;
-      if (track && plane && trail) {
-        const T = track.offsetWidth;
+      if (plane && trail && T) {
         const x = 14 + flight.p * (T - 28);
-        plane.style.transform = `translateX(${x}px)`;
-        trail.style.transform = `scaleX(${x / T})`;
+        plane.style.transform = `translate3d(${x}px, 0, 0)`;
+        trail.style.clipPath = `inset(0 ${(1 - flight.p) * 100}% 0 0)`;
       }
       raf = requestAnimationFrame(frame);
     };
@@ -173,31 +192,28 @@ export function BoardingLoader({
     };
 
     (async () => {
-      await sleep(180);
+      await sleep(200);
       if (dead) return;
-      setStep(1);
-      await sleep(450);
-      if (dead) return;
-      setStep(2);
-      await sleep(600);
-      if (dead) return;
-      setStep(3);
       flight.start = performance.now();
-
+      for (let s = 1; s < N; s++) {
+        await until(() => flight.p >= threshold(s));
+        if (dead) return;
+        setStep(s);
+      }
       await Promise.all([
         Promise.race([loaded, sleep(4000)]),
-        until(() => flight.p >= 0.84),
+        until(() => flight.p >= 0.8),
       ]);
       if (dead) return;
       flight.landing = true;
       await until(() => flight.p >= 1);
       if (dead) return;
-      setStep(4);
-      await sleep(750);
+      setStep(DONE);
+      await sleep(850);
       if (dead) return;
       setPhase("exit");
       document.body.style.overflow = prevOverflow;
-      await sleep(1050);
+      await sleep(1100);
       if (dead) return;
       setPhase("gone");
     })();
@@ -205,6 +221,7 @@ export function BoardingLoader({
     return () => {
       dead = true;
       cancelAnimationFrame(raf);
+      window.removeEventListener("resize", measure);
       if (onLoad) window.removeEventListener("load", onLoad);
       document.body.style.overflow = prevOverflow;
     };
@@ -215,7 +232,7 @@ export function BoardingLoader({
   return (
     <div
       className={`${styles.overlay} ${phase === "exit" ? styles.exit : ""} ${
-        step === 4 ? styles.done : ""
+        step === DONE ? styles.done : ""
       }`}
       role="status"
       aria-label="Loading portfolio"
@@ -230,29 +247,39 @@ export function BoardingLoader({
             <div className={styles.role}>{role}</div>
 
             <div className={styles.route}>
-              <div className={styles.city}>
-                <b>YOU</b>
-                <span>Curious visitor</span>
-              </div>
-
               <div
-                className={`${styles.track} ${step === 3 ? styles.fly : ""}`}
+                className={`${styles.track} ${step < DONE ? styles.fly : ""}`}
                 ref={trackRef}
               >
                 <span className={styles.line} />
                 <span ref={trailRef} className={styles.trail} />
+
+                {STATIONS.map((s, i) => (
+                  <div
+                    key={s.name}
+                    className={`${styles.station} ${step > i ? styles.hit : ""}`}
+                    style={
+                      {
+                        "--c": s.color,
+                        "--f": i / (N - 1),
+                      } as CSSProperties
+                    }
+                  >
+                    <span className={styles.dot} />
+                    <span className={styles.label}>
+                      {s.icon}
+                      <b>{s.name}</b>
+                    </span>
+                  </div>
+                ))}
+
                 <span ref={planeRef} className={styles.plane}>
                   {PlaneIcon}
                 </span>
               </div>
-
-              <div className={`${styles.city} ${styles.right}`}>
-                <b>APP</b>
-                <span>Full Stack Environment</span>
-              </div>
             </div>
 
-            <div className={`${styles.fields} ${step >= 1 ? styles.show : ""}`}>
+            <div className={`${styles.fields} ${styles.show}`}>
               {FIELDS.map((f, i) => (
                 <div
                   key={f.k}
@@ -264,29 +291,13 @@ export function BoardingLoader({
                 </div>
               ))}
             </div>
-
-            <div className={styles.bag}>
-              <div className={styles.bagLabel}>Tools in my bag</div>
-              <div className={styles.chips}>
-                {TOOLS.map((t, i) => (
-                  <span
-                    key={t.name}
-                    className={`${styles.chip} ${step >= 2 ? styles.on : ""}`}
-                    style={{ "--c": t.color, "--i": i } as CSSProperties}
-                  >
-                    {t.icon}
-                    {t.name}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
 
           <div className={styles.stub}>
             <div
-              className={`${styles.badge} ${step >= 3 ? styles.boarding : ""}`}
+              className={`${styles.badge} ${step >= 1 ? styles.boarding : ""}`}
             >
-              {step === 4 ? "Cleared" : step === 3 ? "Boarding" : "Check-in"}
+              {step === DONE ? "Landed" : step >= 1 ? "In flight" : "Check-in"}
             </div>
             <div className={styles.gate}>
               <span>Gate</span>
@@ -296,7 +307,7 @@ export function BoardingLoader({
               <span className={styles.scan} />
             </div>
             <div className={styles.stamp}>
-              <span>CLEARED</span>
+              <span>DEPLOYED</span>
               <small>WELCOME ABOARD</small>
             </div>
           </div>
@@ -305,9 +316,9 @@ export function BoardingLoader({
         <div className={styles.status}>
           <span
             key={step}
-            className={`${styles.statusText} ${step === 4 ? styles.ok : ""}`}
+            className={`${styles.statusText} ${step === DONE ? styles.ok : ""}`}
           >
-            {step === 4 && (
+            {step === DONE && (
               <svg
                 viewBox="0 0 24 24"
                 width="16"
