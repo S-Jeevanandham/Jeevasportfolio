@@ -53,8 +53,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const gmailUser = process.env.GMAIL_USER;
-    const gmailPass = process.env.GMAIL_APP_PASSWORD;
+    const gmailUser = (process.env.GMAIL_USER ?? "").trim();
+    const gmailPass = (process.env.GMAIL_APP_PASSWORD ?? "").replace(/\s+/g, "");
 
     if (!gmailUser || !gmailPass) {
       return NextResponse.json(
@@ -89,7 +89,8 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ ok: true });
-  } catch {
+  } catch (error) {
+    console.error("Contact API error:", error);
     return NextResponse.json(
       { error: "Could not send your message right now. Please try again later." },
       { status: 500 }

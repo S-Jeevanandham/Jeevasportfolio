@@ -45,6 +45,7 @@
    Base & Accessibility
    ========================================================================== */
 html {
+  position: relative;
   scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--text);
@@ -249,6 +250,88 @@ html.theme-transitioning *::after {
   to {
     transform: translate(-50%, -50%) rotate(-360deg);
   }
+}
+
+/* ==========================================================================
+   Contact Paper Rocket Blast & Confirmation Modal Strokes
+   ========================================================================== */
+@keyframes shockwaveExpand {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.15);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(3.6);
+    opacity: 0;
+  }
+}
+
+.blast-shockwave {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  pointer-events: none;
+  z-index: 9995;
+  will-change: transform, opacity;
+  animation: shockwaveExpand 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.blast-star {
+  clip-path: polygon(
+    50% 0%,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0% 50%,
+    38% 38%
+  );
+}
+
+@keyframes drawCheckStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.check-circle-anim {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: drawCheckStroke 0.48s cubic-bezier(0.65, 0, 0.45, 1) 0.08s forwards;
+}
+
+.check-mark-anim {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawCheckStroke 0.32s cubic-bezier(0.65, 0, 0.45, 1) 0.34s forwards;
+}
+
+@keyframes fieldShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-field-shake {
+  animation: fieldShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
 /* ==========================================================================

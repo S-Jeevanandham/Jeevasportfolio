@@ -40,7 +40,6 @@
   position: relative;
   display: flex;
   width: min(94vw, 620px);
-  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
   opacity: 0;
   transform: translateY(40px) rotate(-3deg);
   animation: ticketIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
@@ -55,6 +54,7 @@
   border: 1px solid #22304a;
   border-right: none;
   border-radius: 18px 0 0 18px;
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
 }
 
 .stub {
@@ -70,6 +70,7 @@
   border: 1px solid #22304a;
   border-left: 1.5px dashed #2c3b58;
   border-radius: 0 18px 18px 0;
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
 }
 
 .stub::before,

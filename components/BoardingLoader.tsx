@@ -85,9 +85,11 @@ const STATUS = [
   "Website live · Welcome aboard",
 ] as const;
 
+const currentYear = new Date().getFullYear();
+
 const FIELDS = [
   { k: "Passenger", v: "Honored Guest" },
-  { k: "Flight", v: "FS-2026" },
+  { k: "Flight", v: `FS-${currentYear}` },
   { k: "Class", v: "Full Stack" },
 ] as const;
 
