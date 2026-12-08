@@ -89,7 +89,7 @@ export const SITE_CONFIG = {
   monogram: "JS",
   logo: "/logo.png",
   // Replace public/images/profile.png with your own transparent or portrait PNG photo
-  profileImage: "/images/picture.png",
+  profileImage: "/images/profile.png",
   role: "Full Stack Java Developer",
   tagline:
     "Freelance Full Stack Java & React Developer helping startups and businesses ship fast, scalable web applications.",
