@@ -2,7 +2,7 @@
   "name": "portfolio",
   "version": "1.0.0",
   "private": true,
-  "homepage": "https://jeevanandhamsivasankaran.vercel.app",
+  "homepage": "https://jeevanandhamsivasankaran.in",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
