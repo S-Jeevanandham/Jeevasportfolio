@@ -102,7 +102,7 @@ export const SITE_CONFIG = {
   resumeUrl: "/resume.pdf",
   siteUrl: "https://jeevanandhamsivasankaran.vercel.app",
   description:
-    "Portfolio of Jeevanandham Sivasankaran — Freelance Full Stack Java Developer in Tamil Nadu, India specializing in Spring Boot, React, Next.js, Python, PHP, MySQL, and MongoDB.",
+    "Jeevanandham Sivasankaran — Freelance Full Stack Java Developer in Tamil Nadu, India building scalable web apps with Spring Boot, React & SQL.",
   keywords: [
     "Jeevanandham",
     "Jeevanandham Sivasankaran",
